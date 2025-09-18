@@ -1,0 +1,80 @@
+@model Producto
+
+<h2>Editar Producto</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id">
+
+    <div class="container screen-card-center col-md-10 col-sm-12 col-lg-8 w-100">
+        <div class="card card-dimension flex-center-column gap-3 shadow-lg">
+            <div class="row flex-center-column w-100">
+                <div class="col-lg-8 col-md-10 col-sm-12 mb-3 w-100">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control w-100">
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+        
+                <div class="col-lg-8 col-md-10 col-sm-12 mb-3 w-100">
+                    <label asp-for="Precio" class="form-label"></label>
+                    <input asp-for="Precio" type="number" step="0.01" class="form-control w-100">
+                    <span asp-validation-for="Precio" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="container d-flex align-items-center justify-content-center gap-md-5 gap-sm-2   ">
+                <button type="submit" class="btn btn-primary">Actualizar</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@section Styles {
+    <style>
+        .screen-card-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .card-dimension {
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+
+        .flex-center-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            width: 100px;
+        }
+
+        .btn-secondary {
+            width: 100px;
+        }
+
+        .btn + .btn {
+            margin-left: 10px;
+        }
+
+        .form-control {
+            border-radius: 8px;
+        }
+    </style>
+}

@@ -1,0 +1,12 @@
+@using Microsoft.AspNetCore.Identity
+@model ApplicationUser
+
+<h2>¿Eliminar usuario?</h2>
+
+<p>¿De verdad desea eliminar al usuaario <strong>@Model.Email</strong></p>
+
+<form asp-action="EliminarUsuario" method="post">
+    <input type="hidden" name="userId" value="@Model.Id">
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Usuarios" class="btn btn-secondary">Cancelar</a>
+</form>

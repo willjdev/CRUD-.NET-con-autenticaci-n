@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Estadisticas productos";
+    var labels = ViewBag.Labels as List<string>;
+    var values = ViewBag.Values as List<int>;
+}
+
+<h2>Productos creados por fechas</h2>
+
+<form method="get" asp-action="Estadisticas" class="mb-4 d-flex align-items-end">
+    <div class="me-2">
+        <label >Desde:</label>
+        <input type="date" name="desde" value="@ViewBag.Desde" class="form-control">
+    </div>
+    <div class="me-2">
+        <label>Hasta:</label>
+        <input type="date" name="hasta" value="@ViewBag.Hasta" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+</form>
+
+@* <div class="container"> *@
+    @* <div class="row jusitfy-content-center"> *@
+        <div class="col-md-5">
+            <canvas id="chart" height="100"></canvas>
+        </div>
+    @* </div> *@
+@* </div> *@
+
+
+@* Comenzar a explicar todo hasta ahora *@
+@* Cambiar tamaño de grafica *@
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('chart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.Labels)),
+                datasets: [{
+                    label: 'Productos creados',
+                    data: @Html.Raw(Json.Serialize(ViewBag.Values)),
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            }
+        });
+    </script>
+}

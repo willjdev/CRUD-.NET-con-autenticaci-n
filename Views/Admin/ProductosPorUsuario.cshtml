@@ -1,0 +1,23 @@
+@model List<Producto>
+
+<h2>Productos de @ViewBag.UsuarioEmail</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Precio</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Usuarios" class="btn btn-secondary">Volver</a>
